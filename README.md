@@ -108,6 +108,7 @@ Build the index using Faiss.
 
 Install Faiss first:
 ```bash
+
 pip install faiss-cpu
 
 # Private GitHub Repository Sharing Guide for Blind Review
