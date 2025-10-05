@@ -1,0 +1,14 @@
+from Neo4j_tools import create_global
+from tools import read_jsonl_to_list
+
+
+def merge_fusion_global(filename):
+    fusion_list = read_jsonl_to_list(f"Data/{filename}/{filename}_group_after_global.jsonl")
+    for g in fusion_list:
+        create_global(g["global_id"], g["global_name"], g["global_description"], g["group_ids"], g["source_index"], g["other_names"])
+
+
+
+if __name__ == '__main__':
+    print("开始执行step3-4-全局融合写进Neo4j")
+    merge_fusion_global("music_8")
