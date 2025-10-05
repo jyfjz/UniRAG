@@ -1,121 +1,114 @@
+# Step 1: Prepare Files
+1.1 Place the `.txt` files in the root directory of MyRAG.
 
-# 第一步 准备文件
-1.1 把.txt文件放在MyRAG根目录
+# Step 2: Run
 
-# 第二步 运行
+## 2.1 Split Documents
+`step0-0-document_splitter.py`
 
-## 2.1 拆分文档
-step0-0-文档拆分器.py
+## 2.2 Analyze Text Segments
+`step0-1-0-segment_analysis.py`
 
-## 2.2 分析文段
-step0-1-0-文段分析.py
+Remember to uncomment `analyze_text_large`.
 
-记得解除analyze_text_large的注释
+This step uses the official DeepSeek analysis, which supports JSON mode.
 
-此处用的是DeepSeek官方进行的分析，官方支持JSON模式
+However, the server may be congested, in which case you can switch to Silicon's DeepSeek, but it does **not** support JSON.
 
-但是可能会服务器拥堵，需要换成Silicon的DeepSeek，但是它不支持JSON
+Also, the `analyze_text_large` step does not generate logger output, so it may run for a long time without any visible response. This should be fixed later.
 
-还有就是analyze_text_large这个步骤没有做logger日志，可能执行很长时间没有反应，后面需要修复
+## 2.3 Check Analysis Results
+`step0-1-1-extra_conversion.py`
 
-## 2.3 检查分析结果
-step0-1-1-额外转换.py
-结果保存在{filename}_extract_result.jsonl中，初次运行后你可以检查到每个元素的entities是字符串，还没有解析
+Results are saved in `{filename}_extract_result.jsonl`.  
+After the first run, you can check that the `entities` of each element are still strings and have not been parsed.
 
-这一步的用途是检查0-1-0的步骤是否正常生成，正确的json会被转换成dict
+The purpose of this step is to verify that `0-1-0` has correctly generated output. Proper JSON will be converted into a dictionary.
 
-注意观察这一步的输出结果
+Pay attention to the output of this step.
 
-如果显示有错误，则会把抽取结果里的错误结果删掉
+If errors are detected, the invalid results in the extraction will be removed.
 
-重要，这个时候需要重新运行step0-1-0-文段分析.py 自动补上删掉的错误
+**Important:** at this point, you need to re-run `step0-1-0-segment_analysis.py` to automatically fill in the removed errors.
 
-也就是说0-1-0-文段分析.py和0-1-1-额外转换.py这两个步骤重复循环跑，直到没有错误为止
+In other words, `0-1-0-segment_analysis.py` and `0-1-1-extra_conversion.py` are run in a loop repeatedly until there are no errors.
 
-最后检查{filename}_extract_result.jsonl 里面的条目数少不少，此时素有的entities应该已经是字典了
+Finally, check `{filename}_extract_result.jsonl`. The number of entries may decrease, but all `entities` should now be dictionaries.
 
-## 2.4 转换为准备合并的格式
-step0-2-结点文件转换.py
+## 2.4 Convert to Format Ready for Merging
+`step0-2-node_file_conversion.py`
 
-结果保存在{filename}_EX.jsonl中
+Results are saved in `{filename}_EX.jsonl`.
 
-## 2.5 进行局部结点融合
-step2_0_go_merge.py
+## 2.5 Perform Local Node Merging
+`step2_0_go_merge.py`
 
-运行时间较长，请耐心等待
+This step may take a long time. Please be patient.
 
-结果保存在{filename}_merge.jsonl中
+Results are saved in `{filename}_merge.jsonl`.
 
-## 2.6 融合检查
-排除不合法的融合
+## 2.6 Merge Validation
+Filter out invalid merges.
 
-step2-1 验证merge合法性.py
+`step2-1-validate_merge.py`
 
-生成{filename}_final_merge.jsonl
+Generates `{filename}_final_merge.jsonl`.
 
-这一步如果发现了不合法的merge，理论上会自动处理，会重新进行融合，不需要操作
+If invalid merges are detected, the step will theoretically handle them automatically and re-merge. No manual intervention is required.
 
-可能等的时间也比较久
+This step may also take some time.
 
-## 2.7 创建融合索引，准备入库
+## 2.7 Create Merged Index, Prepare for Database Import
+`step2-2-node_merge.py`
 
-step2-2-结点融合.py
+Generates `{filename}_EX_pro.jsonl`.
 
-生成{filename}_EX_pro.jsonl
+# Step 3: Neo4j Graph Construction
 
-# 第三步 Neo4j图谱构建
+## 3.1 Start Your Neo4j
+Remember to modify the configuration in `Neo4j_tools.py`.
 
-## 3.1 启动你的Neo4j 
-记得修改Neo4j_tools.py中的配置
+## 3.2 Import Nodes into Neo4j
+`step3-0-import_nodes_to_Neo4j.py`
 
-## 3.2 结点入n4j
-step3-0-结点入Neo4j.py
+After running, you can log in via the web interface to check the nodes.
 
-运行完之后可以登录网页检查结点情况
+The `DeleteALL.py` file in the same folder can be run to delete the entire database in one click.
 
-同文件夹下的DeleteALL.py 文件 运行可以一键删库
+## 3.3 Local Merge (Write to Local File)
+`step3-1-local_merge.py`
 
-## 3.3 局部融合（写入本地文件）
-step3-1-局部融合.py
+Generates `{filename}_group_fusion.jsonl` — the list of entity groups to be merged.  
+Generates `{filename}_group_stay.jsonl` — the list of entity groups not to be merged (because they contain only one element and don’t require merging).
 
-生成{filename}_group_fusion.jsonl 需要合并的实体组列表
+## 3.4 Merge into Neo4j
+`step3-2-write_local_merge_to_Neo4j.py`
 
-生成{filename}_group_stay.jsonl 不需要合并的实体组列表（因为这些组里只有一个元素，不需要进行融合）
+Adds properties to all Group nodes.
 
-## 3.4 融合进Neo4j
-step3-2-局部融合写进Neo4j.py
+## 3.5 Global Merge
+`step3-3-global_merge.py`
 
-给所有的Group结点添加属性
+Generates `_group_before_global.jsonl`.
 
-## 3.5 全局融合
-step3-3-全局融合.py
+When debugging, remember to comment out the `reset_jsonl_file` method.
 
-产生_group_before_global.jsonl文件
+## 3.6 Write Global Merge into Neo4j
+`step3-4-write_global_merge_to_Neo4j.py`
 
-调试时记得注释掉reset_jsonl_file方法
+Visualize the graph.
 
-## 3.6 全局融合写进Neo4j
-step3-4-全局融合写进Neo4j.py
+## 4.1 Vectorization and Database Storage
+`step-4-1-Embedding.py`
 
-观察图谱
+## 4.2 Save Vectors into Local Vector Database
+`step-4-2-Faiss.py`
 
-## 4.1 向量化并存入数据库
-step-4-1-Embedding.py
+Build the index using Faiss.
 
-## 4.2 向量保存进本地向量数据库
-step-4-2-Faiss.py
-
-使用Faiss构建索引
-
-使用前安装Faiss
-```
+Install Faiss first:
+```bash
 pip install faiss-cpu
-```
 
-# 第四步 开始问答
-QA.py
 
-在main方法中可以找到运行的命令
 
-可以使用Pro/Qwen/Qwen2.5-7B-Instruct这种小参数量模型
-且在小参数量模型的情况下，图谱回答质量显著高于朴素RAG （有待进一步验证）
