@@ -14,18 +14,17 @@ from tools import extract_json, append_dict_to_jsonl
 save_slot = "llm_call10"
 save_slot_embedding = "embedding_call002"
 
-# SILICONCLOUD_API_KEYS = ["sk-urmkueripvadmnsfoeswacjufqukqdogopjpctxxhqijxofb", "sk-vzagbwfrmogslyxfbznxepubqmpihefggzxovxjivirjyxbw", "sk-kyyxisvhwzjkichrbcknswrrlkjnvcjjdxhlvsrvtkqedrye", "sk-fmjhbfuiyztvmobkadvamlodqmeowwfwngjpctyalfinpaye", "sk-zvictsygqjbwegfgfvxkxahfodohuuwlgppkjwgrlkvxjkzk"]
 
-SILICONCLOUD_API_KEYS = ["sk-drhxmdqqhnalqtigqztamjbbajlfbeyickpiinpbuylvrihj"]
+SILICONCLOUD_API_KEYS = ["your api key"]
 
-DEEPSEEK_API_KEY = "sk-8635b3d207b846918a759b4bbd7d1151"
-QWEN_API_KEY = "sk-sQtm2e7Ce4"
-GLM_API = "8932540170944a129b087d20d5ef7bb0.R8XBsih8OKlLA4HV"
-HW_API = "vkwGxIl2OzP_YSMMNKdq_dAxGty8_JY2YyzaCv2N9IT-TXRlFJY2pVHsDnPK7rO_cCIY1LxojPgNnR5xjpu0nA"
-TX_API = "sk-3pvHSvxJv9mEFRZcqM4D4wc8cqpRgPWeQprO3K8VkzOfTuhi"
+DEEPSEEK_API_KEY = "your api key"
+QWEN_API_KEY = "your api key"
+GLM_API = "your api key"
+HW_API = "your api key"
+TX_API = "your api key"
 
-DMX_API = "sk-aEZklNvHY9GPGGTVKiJdj3YNTR34sDBqvRVmK919VlXnSFc6"
-ARK_API = "5c7ce831-f92a-4597-b5dd-e6fa3b7390dd"
+DMX_API = "your api key"
+ARK_API = "your api key"
 
 class RoundRobin:
     def __init__(self, items):

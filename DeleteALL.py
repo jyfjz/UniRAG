@@ -3,7 +3,7 @@ from neo4j import GraphDatabase
 # Neo4j数据库连接信息
 uri = "bolt://localhost:7687"
 user = "neo4j"
-password = "20000605"
+password = "xxxxx"
 
 
 

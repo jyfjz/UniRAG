@@ -9,8 +9,8 @@ from tools import read_jsonl_to_list, reset_jsonl_file, extract_json, count_line
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-API_KEY = "sk-vzagbwfrmogslyxfbznxepubqmpihefggzxovxjivirjyxbw"
-DEEPSEEK_API_KEY = "sk-8635b3d207b846918a759b4bbd7d1151"
+API_KEY = "your api key"
+DEEPSEEK_API_KEY = "your api key"
 # client = OpenAI(api_key=API_KEY, base_url="https://api.siliconflow.cn/v1")
 client = OpenAI(api_key=DEEPSEEK_API_KEY, base_url="https://api.deepseek.com/v1")
 

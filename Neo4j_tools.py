@@ -6,7 +6,7 @@ from tools import read_jsonl_to_list, read_chunk
 # Neo4j 数据库的连接信息
 uri = "bolt://localhost:7687"  # 替换为你的 Neo4j 数据库地址
 username = "neo4j"  # 替换为你的 Neo4j 用户名
-password = "20000605"  # 替换为你的 Neo4j 密码
+password = "xxxxx"  # 替换为你的 Neo4j 密码
 
 # 创建 Neo4j 驱动
 driver = GraphDatabase.driver(uri, auth=(username, password))
