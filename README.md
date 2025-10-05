@@ -111,6 +111,8 @@ Install Faiss first:
 
 pip install faiss-cpu
 
+```
+
 # Private GitHub Repository Sharing Guide for Blind Review
 
 This guide explains how to securely share your Private repository with your blind-reviewing teacher while keeping your identity confidential.
